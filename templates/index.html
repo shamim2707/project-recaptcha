@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Project Captcha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">Project Captcha</a>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="{{ url_for('index') }}" class="active">Home</a></li>
+                <li><a href="{{ url_for('login_page') }}">Login</a></li>
+                <li><a href="{{ url_for('register_page') }}">Register</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="form-container" style="text-align: center; max-width: 800px;">
+            <div class="form-header">
+                <h2>Welcome to Project Captcha</h2>
+                <p>A modern authentication system with Google reCAPTCHA integration</p>
+            </div>
+            
+            <div style="margin: 2rem 0;">
+                <p>This project demonstrates a secure login and registration system with:</p>
+                <ul style="list-style: none; margin: 1.5rem 0; text-align: left; padding-left: 2rem;">
+                    <li><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i> Google reCAPTCHA v3 integration</li>
+                    <li><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i> Responsive design for all devices</li>
+                    <li><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i> Modern UI with clean aesthetics</li>
+                    <li><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i> Form validation and security features</li>
+                </ul>
+                
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+                    <a href="{{ url_for('login_page') }}" class="btn" style="max-width: 200px;">Login</a>
+                    <a href="{{ url_for('register_page') }}" class="btn btn-secondary" style="max-width: 200px;">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for mobile navigation -->
+    <script>
+        // Mobile navigation toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

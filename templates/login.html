@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Project Captcha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google reCAPTCHA v3 API (using recaptcha.net for better localhost compatibility) -->
+    <script src="https://www.recaptcha.net/recaptcha/api.js?render=6LcPT8QrAAAAAI3bCBQ7BO-FucrhLjspexYkmwZ9" async defer></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">Project Captcha</a>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('login_page') }}" class="active">Login</a></li>
+                <li><a href="{{ url_for('register_page') }}">Register</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Login</h2>
+                <p>Welcome back! Please login to your account</p>
+            </div>
+            
+            <!-- Form Message Container -->
+            <div class="form-message" id="form-message">
+                {% if error %}
+                <div class="error-message">{{ error }}</div>
+                {% endif %}
+                {% if success %}
+                <div class="success-message">{{ success }}</div>
+                {% endif %}
+            </div>
+            
+            <form id="login-form" action="/login" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                    <div class="error-message" id="username-error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                    <div class="error-message" id="password-error"></div>
+                </div>
+                
+                <!-- Hidden reCAPTCHA input (v3) -->
+                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+                
+                <div class="recaptcha-terms">
+                    This site is protected by reCAPTCHA and the Google
+                    <a href="https://policies.google.com/privacy">Privacy Policy</a> and
+                    <a href="https://policies.google.com/terms">Terms of Service</a> apply.
+                </div>
+                
+                <button type="submit" class="btn">Login</button>
+                
+                <div class="form-footer">
+                    Don't have an account? <a href="{{ url_for('register_page') }}">Register here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript for form validation and reCAPTCHA -->
+    <script>
+        // Mobile navigation toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+        
+        // Form validation
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            
+            // Validate username
+            if (username.value.trim() === '') {
+                document.getElementById('username-error').textContent = 'Username is required';
+                document.getElementById('username-error').style.display = 'block';
+                username.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (password.value.trim() === '') {
+                document.getElementById('password-error').textContent = 'Password is required';
+                document.getElementById('password-error').style.display = 'block';
+                password.classList.add('input-error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Execute reCAPTCHA
+                try {
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute('6LcPT8QrAAAAAI3bCBQ7BO-FucrhLjspexYkmwZ9', {action: 'login'})
+                            .then(function(token) {
+                                document.getElementById('g-recaptcha-response').value = token;
+                                document.getElementById('login-form').submit();
+                            })
+                            .catch(function(error) {
+                                console.error('reCAPTCHA error:', error);
+                                const formMessage = document.getElementById('form-message');
+                                formMessage.innerHTML = '<div class="error-message">Error with verification. Please try again.</div>';
+                                // Submit the form anyway as a fallback
+                                setTimeout(function() {
+                                    document.getElementById('login-form').submit();
+                                }, 1000);
+                            });
+                    });
+                } catch (error) {
+                    console.error('reCAPTCHA initialization error:', error);
+                    // Submit the form anyway as a fallback
+                    document.getElementById('login-form').submit();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
